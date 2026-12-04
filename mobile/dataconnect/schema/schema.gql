@@ -1,0 +1,20 @@
+# Table des utilisateurs : la clé est l'identifiant Firebase Auth
+type Utilisateur @table {
+  id: String! @default(expr: "auth.uid")
+  nom: String!
+  email: String!
+}
+
+# Table des annonces
+type Signalement @table {
+  auteur: Utilisateur!      # clé étrangère (colonne auteurId)
+  type: String!             # "PERDU" ou "TROUVE"
+  titre: String!
+  description: String!
+  lieu: String!
+  contact: String!
+  miniature: String!        # petite image en base64, pour la liste
+  photo: String!            # image compressée en base64, pour la fiche
+  resolu: Boolean! @default(value: false)
+  createdAt: Timestamp! @default(expr: "request.time")
+}

@@ -1,0 +1,26 @@
+# Liste : sans la grande photo, pour rester léger
+query ListerSignalements @auth(level: USER) {
+  signalements(orderBy: { createdAt: DESC }, limit: 30) {
+    id
+    type
+    titre
+    lieu
+    miniature
+    resolu
+  }
+}
+
+# Fiche : toutes les informations d'une annonce
+query DetailSignalement($id: UUID!) @auth(level: USER) {
+  signalement(id: $id) {
+    id
+    type
+    titre
+    description
+    lieu
+    contact
+    photo
+    resolu
+    auteur { id nom }
+  }
+}

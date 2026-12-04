@@ -1,0 +1,34 @@
+# À appeler après l'inscription
+mutation EnregistrerUtilisateur($nom: String!) @auth(level: USER) {
+  utilisateur_upsert(data: {
+    id_expr: "auth.uid"
+    nom: $nom
+    email_expr: "auth.token.email"
+  })
+}
+
+# L'auteur est fixé par le serveur : impossible de se faire passer pour un autre
+mutation CreerSignalement(
+  $type: String!, $titre: String!, $description: String!,
+  $lieu: String!, $contact: String!,
+  $miniature: String!, $photo: String!
+) @auth(level: USER) {
+  signalement_insert(data: {
+    auteurId_expr: "auth.uid"
+    type: $type
+    titre: $titre
+    description: $description
+    lieu: $lieu
+    contact: $contact
+    miniature: $miniature
+    photo: $photo
+  })
+}
+
+# Seul l'auteur peut clôturer son annonce
+mutation MarquerResolu($id: UUID!) @auth(level: USER) {
+  signalement_updateMany(
+    where: { id: { eq: $id }, auteurId: { eq_expr: "auth.uid" } }
+    data: { resolu: true }
+  )
+}

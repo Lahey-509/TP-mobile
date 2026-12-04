@@ -1,0 +1,11 @@
+specVersion: "v1"
+serviceId: "retrouvetout"
+location: "europe-west1"
+schema:
+  source: "./schema"
+  datasource:
+    postgresql:
+      database: "retrouvetout"
+      cloudSql:
+        instanceId: "retrouvetout-db"
+connectorDirs: ["./connector"]
